@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A food item offered on the ZA SNACKS public menu with BHD pricing.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the food item."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Short appetizing description of the snack."
+        },
+        "priceBhd": {
+          "type": "number",
+          "description": "Price in Bahraini Dinar (e.g., 0.3 for 0.300 BHD / 300 Fils)."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Portion or unit label (e.g., 1 piece)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "description": "Public URL or local asset path for the food image."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Menu category label."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the item is currently available for order."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Sort order index for displaying menu items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "priceBhd",
+        "unit",
+        "imageUrl",
+        "category",
+        "available",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactSettings": {
+      "title": "ContactSettings",
+      "description": "Publicly readable business contact and WhatsApp settings managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Business display name."
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Short brand tagline."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-()\\s]+$",
+          "description": "Public business contact phone number."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-()\\s]+$",
+          "description": "WhatsApp ordering number."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Public business email address."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Business location in Bahrain."
+        },
+        "openingHours": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Opening hours string."
+        },
+        "menuSeeded": {
+          "type": "boolean",
+          "description": "Tracks whether default menu items were seeded to Firestore."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "businessName",
+        "tagline",
+        "phoneNumber",
+        "whatsappNumber",
+        "email",
+        "address",
+        "openingHours",
+        "menuSeeded",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile stored privately per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Customer display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "User email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer"],
+          "description": "Fixed customer role; public signups can never elevate to admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last profile update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified administrator permission record stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Verified admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Verified authorized administrator email."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Administrator role marker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin record was provisioned."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted via the Contact Us page, readable only by admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sender full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Sender email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "description": "Optional sender phone or WhatsApp number."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500,
+          "description": "Customer message or catering inquiry."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "read"],
+          "description": "Inbox review state managed by admins."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was submitted."
+        }
+      },
+      "required": ["name", "email", "phone", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Public food menu items; writable exclusively by verified authorized admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ContactSettings" },
+      "description": "Business contact configuration document at /settings/contact; writable exclusively by admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents isolated to owner and admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-validated administrator permission records."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer inquiries; public create-only, private admin read/update/delete."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ZA SNACKS",
+  "description": "Freshly prepared Chicken Rotti, Chicken Patties, and Chicken Cutlets in Bahrain. Order online via WhatsApp for 0.300 BHD per piece.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
